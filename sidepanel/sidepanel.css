@@ -1,0 +1,175 @@
+/* 1. LAYOUT: Force the panel to fill the height so we can scroll the middle */
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  padding: 15px;
+  background-color: #f9f9f9;
+  color: #333;
+  
+  /* Critical for scrolling */
+  display: flex;
+  flex-direction: column;
+  height: 100vh; 
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* 2. THE SCROLL BOX: This will now grow to fill space and scroll if content is long */
+#summary {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  
+  /* Magic lines */
+  flex-grow: 1;      /* Takes up all available vertical space */
+  overflow-y: auto;  /* Adds scrollbar when needed */
+}
+
+/* 3. VAULT ITEMS: Styling the bookmarks you generate in JS */
+.bookmark-item {
+  cursor: pointer;
+  background: #fcfcfc;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 8px;
+}
+
+.bm-title {
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+  color: #007bff;
+}
+
+.bm-meta {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.bm-tags {
+  margin: 5px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mini-tag {
+  font-size: 0.7rem;
+  color: #64748b; /* Subtle slate grey */
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.bookmark-item:hover .mini-tag {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* 4. KEYWORDS: Keep your pill styling */
+.tag-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.keyword-pill {
+  background-color: #e1f5fe;
+  color: #0288d1;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid #b3e5fc;
+}
+
+/* 5. BUTTONS: Stay at the bottom because #summary pushed them down */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 10px; /* Space from very bottom */
+}
+
+button {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primary-btn { background: #007bff; color: white; }
+.secondary-btn { background: #6c757d; color: white; }
+button:hover { opacity: 0.9; }
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Custom Scrollbar for the summary box */
+#summary::-webkit-scrollbar {
+  width: 6px;
+}
+#summary::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 10px;
+}
+
+/* Container for each summary point */
+.point-container {
+  display: flex;
+  align-items: flex-start; /* Keeps button at the top if text is long */
+  justify-content: space-between;
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: 1px solid #eee;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.point-container:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border-color: #d1d1d1;
+}
+
+/* The actual text point */
+.point-container p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #333;
+  padding-right: 12px; /* Gap before the button */
+  flex: 1; /* Takes up all available space */
+}
+
+/* The Jump Button */
+.jump-button {
+  background-color: #ffffff;
+  color: #1a73e8; /* Chrome Blue */
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap; /* Prevents button text from wrapping */
+  transition: all 0.2s;
+}
+
+.jump-button:hover {
+  background-color: #f1f3f4;
+  border-color: #1a73e8;
+}
+
+.jump-button:active {
+  background-color: #e8f0fe;
+}
+
